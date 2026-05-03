@@ -1,8 +1,15 @@
-FROM apify/actor-node-playwright:20
+FROM apify/actor-node-playwright-chrome:22-1.52.0
 
-COPY package*.json ./
-RUN npm install --omit=dev
+COPY --chown=myuser:myuser package*.json ./
+RUN npm --quiet set progress=false \
+    && npm install --omit=dev --omit=optional \
+    && echo "Installed NPM packages:" \
+    && (npm list --omit=dev --omit=optional --all || true) \
+    && echo "Node.js version:" \
+    && node --version \
+    && echo "NPM version:" \
+    && npm --version
 
-COPY . ./
+COPY --chown=myuser:myuser . ./
 
 CMD ["npm", "start"]
