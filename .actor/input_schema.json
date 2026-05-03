@@ -52,6 +52,7 @@
     "headless": {
       "title": "Headless Browser",
       "type": "boolean",
+      "description": "Run the browser without opening a visible window.",
       "default": true
     },
     "loginWaitSeconds": {
