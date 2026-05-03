@@ -36,24 +36,28 @@ export async function extractSearchResults(page, search) {
     ...search,
     searchUrl: page.url(),
     gowildAvailable,
-    gowildFare: findNearbyPrice(text, /gowild/i) ?? guessLowestGoWildPrice(prices),
-    regularFare: findNearbyPrice(text, /(standard|basic|economy|discount den|regular|dollars)/i) ?? guessHighestRelevantPrice(prices),
+    gowildFare: findNearbyPrice(text, /gowild/i, { min: 1, max: 1000 }) ?? guessLowestGoWildPrice(prices),
+    regularFare: findNearbyPrice(text, /(standard|basic|economy|discount den|regular|dollars)/i, { min: 10, max: 1000 }) ?? guessHighestRelevantPrice(prices),
     departureTime: findFirst(text, /\b(?:[01]?\d|2[0-3]):[0-5]\d\s?(?:AM|PM)?\b/i),
     arrivalTime: null,
     connectionCount: inferConnectionCount(text),
     totalTravelTime: findFirst(text, /\b\d+h(?:\s?\d+m)?\b/i),
+    priceCandidates: prices.slice(0, 20),
     extractedAt: new Date().toISOString(),
   };
 }
 
-function findNearbyPrice(text, labelPattern) {
+export function findNearbyPrice(text, labelPattern, { min = 0, max = Number.POSITIVE_INFINITY } = {}) {
   const label = labelPattern.exec(text);
   if (!label) return null;
 
   const start = Math.max(0, label.index - 300);
   const end = Math.min(text.length, label.index + 500);
-  const nearby = text.slice(start, end).match(MONEY_PATTERN);
-  return nearby?.[0] ?? null;
+  const nearby = text.slice(start, end).match(MONEY_PATTERN) ?? [];
+  return nearby.find((price) => {
+    const numeric = Number(price.replace(/[$,\s]/g, ''));
+    return Number.isFinite(numeric) && numeric >= min && numeric <= max;
+  }) ?? null;
 }
 
 function guessLowestGoWildPrice(prices) {
