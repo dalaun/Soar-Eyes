@@ -1,0 +1,15 @@
+{
+  "name": "soar-eyes",
+  "version": "0.1.0",
+  "description": "A personal GoWild deal radar for spotting high-value Frontier flights.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/run.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "playwright": "^1.44.0"
+  },
+  "devDependencies": {}
+}

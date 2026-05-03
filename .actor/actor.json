@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "soar-eyes",
+  "title": "Soar Eyes",
+  "description": "A personal GoWild deal radar for spotting high-value Frontier flights.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json"
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Soar Eyes Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "routes": {
+      "title": "Routes",
+      "type": "array",
+      "description": "One-way routes to search.",
+      "editor": "json",
+      "prefill": [
+        { "origin": "ORD", "destination": "DEN" },
+        { "origin": "ORD", "destination": "LAS" },
+        { "origin": "ORD", "destination": "MCO" },
+        { "origin": "ORD", "destination": "MIA" },
+        { "origin": "ORD", "destination": "TPA" },
+        { "origin": "ORD", "destination": "PHX" },
+        { "origin": "ORD", "destination": "ATL" },
+        { "origin": "ORD", "destination": "DFW" },
+        { "origin": "ORD", "destination": "IAH" },
+        { "origin": "ORD", "destination": "HOU" }
+      ]
+    },
+    "dates": {
+      "title": "Dates",
+      "type": "array",
+      "description": "YYYY-MM-DD departure dates. If empty, the actor checks tomorrow.",
+      "editor": "json",
+      "prefill": []
+    },
+    "minDelaySeconds": {
+      "title": "Minimum Delay Seconds",
+      "type": "integer",
+      "description": "Delay between route searches. Keep this conservative.",
+      "default": 25,
+      "minimum": 10
+    },
+    "cacheTtlHours": {
+      "title": "Cache TTL Hours",
+      "type": "integer",
+      "description": "Skip a route/date if it was checked recently.",
+      "default": 2,
+      "minimum": 0
+    },
+    "maxSearchesPerRun": {
+      "title": "Max Searches Per Run",
+      "type": "integer",
+      "description": "Hard cap to avoid hammering the site.",
+      "default": 10,
+      "minimum": 1
+    },
+    "headless": {
+      "title": "Headless Browser",
+      "type": "boolean",
+      "default": true
+    },
+    "loginWaitSeconds": {
+      "title": "Login Wait Seconds",
+      "type": "integer",
+      "description": "Optional time to allow manual/login flows in local headed runs.",
+      "default": 0,
+      "minimum": 0
+    },
+    "debugArtifacts": {
+      "title": "Debug Artifacts",
+      "type": "boolean",
+      "description": "Save screenshots and HTML when extraction fails.",
+      "default": true
+    }
+  }
+}
